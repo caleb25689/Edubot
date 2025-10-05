@@ -6,14 +6,28 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>🤖 EduBot</h1>
+  <div class="app-container">
+    <aside class="sidebar" aria-label="Conversation history">
+      <div class="sidebar-header">
+        <h2>History</h2>
+        <button id="clearHistoryBtn" class="tertiary" title="Clear all history">Clear</button>
+      </div>
+      <ul id="historyList" class="history-list" role="list"></ul>
+    </aside>
 
-  <!-- Search bar -->
-  <input type="text" id="searchBox" placeholder="🔎 Ask EduBot anything...">
-  <button onclick="askEduBot()">Ask</button>
+    <main class="main-content">
+      <h1>🤖 EduBot</h1>
 
-  <!-- Answer display -->
-  <div id="answerBox"></div>
+      <!-- Search bar -->
+      <div class="search-row">
+        <input type="text" id="searchBox" placeholder="🔎 Ask EduBot anything...">
+        <button onclick="askEduBot()">Ask</button>
+      </div>
+
+      <!-- Answer display -->
+      <div id="answerBox"></div>
+    </main>
+  </div>
 
   <script src="script.js"></script>
 </body>

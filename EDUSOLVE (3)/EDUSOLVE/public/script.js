@@ -1,3 +1,62 @@
+// --- History helpers ---
+const HISTORY_KEY = "edubot.history";
+
+function readHistory() {
+  try {
+    return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function writeHistory(historyItems) {
+  localStorage.setItem(HISTORY_KEY, JSON.stringify(historyItems));
+}
+
+function addHistoryItem(question, answer) {
+  const historyItems = readHistory();
+  const createdAt = new Date().toISOString();
+  const title = question?.trim() || "New question";
+  historyItems.unshift({ id: createdAt, title, question, answer, createdAt });
+  writeHistory(historyItems.slice(0, 100)); // keep last 100
+  renderHistory();
+}
+
+function clearHistory() {
+  writeHistory([]);
+  renderHistory();
+}
+
+function renderHistory() {
+  const list = document.getElementById("historyList");
+  if (!list) return;
+  const items = readHistory();
+  list.innerHTML = "";
+  items.forEach((item) => {
+    const li = document.createElement("li");
+    li.className = "history-item";
+    li.title = item.question;
+    li.innerHTML = `<span class="title">${escapeHtml(item.title)}</span>`;
+    li.addEventListener("click", () => {
+      // Restore the question & answer to the main view
+      const searchBox = document.getElementById("searchBox");
+      const answerBox = document.getElementById("answerBox");
+      if (searchBox) searchBox.value = item.question || "";
+      if (answerBox) answerBox.innerHTML = item.answer || "";
+    });
+    list.appendChild(li);
+  });
+}
+
+function escapeHtml(unsafe) {
+  return String(unsafe)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
 // --- EduBot AI Search ---
 async function askEduBot() {
   const question = document.getElementById("searchBox").value;
@@ -11,7 +70,9 @@ async function askEduBot() {
       body: JSON.stringify({ question }),
     });
     const data = await res.json();
-    answerBox.innerHTML = data.answer || "⚠️ No answer found.";
+    const answer = data.answer || "⚠️ No answer found.";
+    answerBox.innerHTML = answer;
+    addHistoryItem(question, answer);
     updateProgress(20); // progress increases when student asks a question
   } catch (err) {
     answerBox.innerHTML = "❌ Error: EduBot failed to answer.";
@@ -64,6 +125,11 @@ function readAloud() {
 
 // --- Homework Upload ---
 document.addEventListener("DOMContentLoaded", () => {
+  // Wire up history UI
+  renderHistory();
+  const clearBtn = document.getElementById("clearHistoryBtn");
+  if (clearBtn) clearBtn.addEventListener("click", clearHistory);
+
   const uploadInput = document.getElementById("homeworkUpload");
   if (uploadInput) {
     uploadInput.addEventListener("change", () => {

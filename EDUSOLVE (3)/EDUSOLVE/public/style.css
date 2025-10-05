@@ -4,8 +4,74 @@ body {
   background: #f0f8ff;
   margin: 0;
   padding: 0;
-  text-align: center;
+  text-align: left;
   color: #333;
+}
+
+/* Layout */
+.app-container {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: #0f172a; /* slate-900 */
+  color: #e2e8f0; /* slate-200 */
+  padding: 16px 12px;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sidebar h2 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.history-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.history-item:hover {
+  background: rgba(255,255,255,0.06);
+}
+
+.history-item .title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.main-content {
+  padding: 20px;
+}
+
+.search-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
 }
 
 /* Header */
@@ -28,15 +94,16 @@ header {
 /* Search Box */
 #searchBox {
   padding: 12px;
-  width: 70%;
-  max-width: 400px;
+  width: 100%;
+  max-width: 600px;
   border: 2px solid #4cafef;
   border-radius: 10px;
   outline: none;
   font-size: 1rem;
 }
 
-button {
+button,
+.tertiary {
   padding: 10px 20px;
   margin: 10px;
   border: none;
@@ -48,9 +115,19 @@ button {
   transition: 0.3s;
 }
 
-button:hover {
+button:hover,
+.tertiary:hover {
   background: #3797db;
   transform: scale(1.05);
+}
+
+.tertiary {
+  background: transparent;
+  color: #cbd5e1; /* slate-300 */
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 6px 10px;
+  margin: 0;
+  border-radius: 8px;
 }
 
 /* Answer Box */
@@ -60,8 +137,8 @@ button:hover {
   background: #fff;
   border-radius: 15px;
   box-shadow: 0 3px 8px rgba(0,0,0,0.1);
-  min-height: 60px;
-  max-width: 700px;
+  min-height: 120px;
+  max-width: 900px;
   font-size: 1.1rem;
 }
 
